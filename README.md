@@ -12,8 +12,8 @@ This is an agent-based remediation framework incoporating the upgrades and patch
 
 ## Inputs
 1. The namelist of target projects is at `data/maven_modules.csv`. You can config which module to be run at `entry_agent.py` or let it run from the first by default.
-2. The repos of target projects are by default at `../maven_repos/original/`. The projects snapshot on the date of submission can be accessed at [Uploading]() due to the size limiation of GitHub repo.
-3. This project relies on the complete Maven metadata and dependency relationships stored in mongodb. The bson files can be accessed at [Uploading]()
+2. The repos of target projects are by default at `../maven_repos/original/`. The projects snapshot on the date of submission can be accessed at [onedrive](https://entuedu-my.sharepoint.com/:u:/g/personal/lyuye_zhang_staff_main_ntu_edu_sg/EX8o9XkkE3pHqvNSkus5sjkBkgvG50-2iai25Z0By5DbnA?e=1sg1MN) due to the size limiation of GitHub repo.
+3. This project relies on the complete Maven metadata and dependency relationships stored in mongodb. The bson files can be accessed at [onedrive](https://entuedu-my.sharepoint.com/:u:/g/personal/lyuye_zhang_staff_main_ntu_edu_sg/EQkYgVPg5ddKi8XuJnVrcVQBU7yo9eq4iEH0kucNb8z99w?e=uQn1SC) and [onedrive]().
 
 
 ## Get started
