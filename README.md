@@ -2,6 +2,9 @@
 This is an agent-based remediation framework incoporating the upgrades and patch porting.
 
 
+## CVEs assocaited with Maven artifact database file
+The file is at `data/maven_nvd_cves.db.zip`.
+
 ## Runtime environment setup
 1. This project relies on Python 3.9.6 with maven 3.9.9 with Java 8-22. To properly reproduce the results, please prepare the necessary components.
 2. Setup Python by run `pip install -r requirements.txt`.
