@@ -1,4 +1,4 @@
-# Beyond Upgrades: Agent-Based Automated Remediation for Vulnerabilities in Maven Projects
+# Agent-Based Automated Remediation for Vulnerabilities in Maven Projects
 This is an agent-based remediation framework incoporating the upgrades and patch porting.
 
 
