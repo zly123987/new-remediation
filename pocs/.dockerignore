@@ -1,0 +1,15 @@
+# Exclude build artefacts and large caches from the Docker build context
+**/target/
+**/classes/
+gadgets/src/**/*.class
+gadgets/classes/
+logs/
+.DS_Store
+*.swp
+
+# Exclude the jackson-databind source repo if it ended up here
+repos/
+
+# Exclude the working JARs at pocs/ root — they are duplicates of deps/ (which the
+# audit script uses canonically). Keeps the build context to ~50 MB instead of ~200 MB.
+/*.jar

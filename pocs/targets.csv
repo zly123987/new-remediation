@@ -1,0 +1,21 @@
+cve,library,group_id,artifact_id,vulnerable_version,fix_version,port_target_version,type,harness,payload,exploit_signal,patch_file,notes
+CVE-2017-15095,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.8.10,2.8.11.1,2.8.10,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2017-15095.patch,Apache commons-collections LazyMap gadget; SubTypeValidator blocklist add
+CVE-2017-17485,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.9.3,2.9.4,2.9.3,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2017-17485.patch,Spring POJONode gadget; blocklist add
+CVE-2018-7489,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.9.4,2.9.5,2.9.4,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2018-7489.patch,c3p0 gadget; blocklist add
+CVE-2018-12022,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.9.5,2.9.6,2.9.5,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2018-12022.patch,Oracle JDBC gadget; blocklist add
+CVE-2018-12023,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.9.5,2.9.6,2.9.5,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2018-12023.patch,HikariCP gadget; blocklist add
+CVE-2019-12086,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.9.8,2.9.9,2.9.8,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2019-12086.patch,mysql-connector-java gadget; in motivating example
+CVE-2019-14379,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.9.9,2.9.9.2,2.9.9,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2019-14379.patch,ehcache gadget; in motivating example
+CVE-2019-16942,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.9.10,2.9.10.1,2.9.10,I,jackson,polymorphic_typing,blocklist_class_check,patches/CVE-2019-16942.patch,apache commons-dbcp2 gadget; blocklist add
+CVE-2020-36518,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.12.6,2.12.6.1,2.12.6,II,jackson,deep_nested_json,stack_overflow_vs_bounded,patches/CVE-2020-36518.patch,Deep-nesting DoS; in motivating example
+CVE-2022-42003,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.13.4,2.13.4.1,2.13.4,II,jackson,nested_arrays,resource_exhaustion_vs_bounded,patches/CVE-2022-42003.patch,UNWRAP_SINGLE_VALUE_ARRAYS; in motivating example
+CVE-2022-42004,jackson-databind,com.fasterxml.jackson.core,jackson-databind,2.13.4,2.13.4.2,2.13.4,II,jackson,beandeserializer_dos,resource_exhaustion_vs_bounded,patches/CVE-2022-42004.patch,BeanDeserializer DoS
+CVE-2022-25857,snakeyaml,org.yaml,snakeyaml,1.32,1.33,1.32,II,snakeyaml,billion_laughs_yaml,yaml_exception_vs_oom,,Unbounded alias DoS; signal = YAMLException after patch
+CVE-2021-21290,netty,io.netty,netty-common,4.1.59.Final,4.1.60.Final,4.1.59.Final,II,netty,local_tmpfile,tmp_perm_check,patches/CVE-2021-21290.patch,Netty tmpfile permission issue
+CVE-2022-22965,spring-framework,org.springframework,spring-beans,5.3.17,5.3.18,5.3.17,II,spring4shell,classloader_payload,rce_marker_file_vs_blocked,,Spring4Shell; classic public PoC
+CVE-2021-21295,netty,io.netty,netty-codec-http2,4.1.59.Final,4.1.60.Final,4.1.59.Final,II,netty,http2_request_smuggling,smuggle_blocked,patches/CVE-2021-21295.patch,HTTP/2 request smuggling
+CVE-2023-43642,snappy-java,org.xerial.snappy,snappy-java,1.1.10.0,1.1.10.1,1.1.10.0,II,snappy,malformed_snappy,bounded_alloc_vs_oom,,Unchecked chunk length DoS
+CVE-2014-0114,commons-beanutils,commons-beanutils,commons-beanutils,1.9.1,1.9.2,1.9.1,III,commons_beanutils,classloader_manipulation,classloader_access_denied,patches/CVE-2014-0114.patch,Struts ClassLoader manipulation; classic
+CVE-2022-22950,spring-framework,org.springframework,spring-expression,5.3.16,5.3.17,5.3.16,III,spring_spel,spel_dos_expression,spel_rejected,,SpEL DoS
+CVE-2021-22118,spring-webflux,org.springframework,spring-webflux,5.3.5,5.3.6,5.3.5,III,spring_webflux,reactive_temp_file,tmp_dir_check,,Temp file disclosure
+CVE-2020-26217,xstream,com.thoughtworks.xstream,xstream,1.4.13,1.4.14,1.4.13,III,xstream,xstream_chain,xstream_security_exception,patches/CVE-2020-26217.patch,XStream RCE via dynamic class loading

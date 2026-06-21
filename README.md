@@ -15,8 +15,8 @@ The file is at `data/maven_nvd_cves.db.zip`.
 
 ## Inputs
 1. The namelist of target projects is at `data/maven_modules.csv`. You can config which module to be run at `entry_agent.py` or let it run from the first by default.
-2. The repos of target projects are by default at `../maven_repos/original/`. The projects snapshot on the date of submission can be accessed at [onedrive](https://entuedu-my.sharepoint.com/:u:/g/personal/lyuye_zhang_staff_main_ntu_edu_sg/EX8o9XkkE3pHqvNSkus5sjkBkgvG50-2iai25Z0By5DbnA?e=1sg1MN) due to the size limiation of GitHub repo.
-3. This project relies on the complete Maven metadata and dependency relationships stored in mongodb. The bson files can be accessed at [onedrive](https://entuedu-my.sharepoint.com/:u:/g/personal/lyuye_zhang_staff_main_ntu_edu_sg/EQkYgVPg5ddKi8XuJnVrcVQBU7yo9eq4iEH0kucNb8z99w?e=uQn1SC) and [onedrive]().
+2. The repos of target projects are by default at `../maven_repos/original/`. The projects snapshot on the date of submission can be accessed at [Zenodo](https://doi.org/10.5281/zenodo.20782332) due to the size limiation of GitHub repo.
+3. This project relies on the complete Maven metadata and dependency relationships stored in mongodb. The bson files can be accessed at [Zenodo](https://doi.org/10.5281/zenodo.20782332).
 
 
 ## Get started
@@ -113,3 +113,59 @@ Run `entry_agent.py` to begin to iterate over the target Maven projects.
     ├── version_utils.py                   # Utility functions for version handling
     └── visualization.py                   # Visualization utilities (plots, graphs, etc.)
 ```
+
+
+## PoC-Based Security-Correctness Validation (50 CVEs)
+
+The `pocs/` folder contains an end-to-end PoC validation of 50 CVEs sampled from the ported patches. For each CVE, a public PoC payload is replayed against (a) the vulnerable dependency JAR and (b) the remediated dependency JAR; the patch is considered effective if the exploit path is reached on (a) and blocked on (b).
+
+### One-line reproduction (Docker)
+
+```bash
+cd pocs/
+docker build -t remediation-pocs .
+docker run --rm remediation-pocs                # prints "Final: 50 pass, 0 fail"
+```
+
+Builds on both `linux/amd64` and `linux/arm64`. The image bundles JDK 17 + Zulu JDK 8 + Maven + all 56 dependency JARs + 4 locally-rebuilt patched JARs + 47 PoC payloads + 8 harness Maven projects. Total image size ≈ 800 MB. See `pocs/DOCKER.md` for buildx multi-arch instructions and interactive use.
+
+### Local reproduction (host JDK)
+
+Requires JDK 17 and a JDK 8 install. Point `JAVA8_HOME` at your JDK 8 root, then:
+
+```bash
+cd pocs/
+# 1. Build the 8 harness JARs
+for h in jackson snakeyaml snappy xstream commons_beanutils fastjson spel shiro; do
+  (cd harnesses/$h && mvn -q clean package -DskipTests)
+done
+# 2. Rebuild gadget stubs
+cd gadgets && rm -rf classes && mkdir -p classes && \
+  find src -name '*.java' | xargs javac -d classes -source 1.8 -target 1.8 && \
+  (cd classes && jar cf ../gadget-stubs.jar .) && cd ..
+# 3. Run the audit
+bash scripts/run_audit.sh
+```
+
+### Layout
+
+```
+pocs/
+├── Dockerfile                # Multi-arch reproduction container
+├── DOCKER.md                 # Container usage instructions
+├── README.md                 # PoC methodology overview
+├── results/results.csv       # 50 CVEs × {library, version, type, vulnerable→patched outcome, gadget, notes}
+├── harnesses/                # 8 Maven harness projects (one per library family)
+├── gadgets/                  # 36 stub gadget classes (compiled into gadget-stubs.jar)
+├── payloads/                 # 47 PoC payload files (.json / .yaml / .xml)
+├── deps/                     # 56 vulnerable + fixed library JARs + real gadget JARs
+├── patched_jars/             # 4 locally-rebuilt patched JARs (jackson 2.9.8 / 2.12.6)
+├── scripts/run_audit.sh      # Runs all 50 PoCs, reports pass/fail
+└── targets.csv               # Candidate CVE shortlist used to drive sample selection
+```
+
+### Sample composition
+
+- **Type distribution:** 34 / 12 / 4 (Type I / II / III+)
+- **Libraries (8):** jackson-databind, snakeyaml, snappy-java, xstream, commons-beanutils, fastjson, apache-shiro, spring-expression
+- **PoC provenance:** 22 reused from public sources (14 from third-party security-researcher GitHub repos surfaced via Exploit-DB / GHSA / NVD / `trickest/CVE` / `nomi-sec/PoC-in-GitHub`; 8 from upstream-authored test cases bundled in the security-fix commit itself); 28 curated by reading the advisory and instantiating the library's documented exploit template with the gadget FQN taken verbatim from the patch diff.

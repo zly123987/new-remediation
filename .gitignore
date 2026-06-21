@@ -1,3 +1,8 @@
 *.bson
 *.zip
 .DS_Store
+target/
+*.class
+.idea/
+__pycache__/
+venv/
